@@ -93,6 +93,12 @@ Các quyết định thiết kế được ghi trong [THIET-KE.md](THIET-KE.md) 
 
 Phần chữ Hán theo bản Vương Bật. Âm Hán Việt và lời Việt do dự án tự soạn và **đang chờ hiệu đính**, chưa nên dùng để trích dẫn. Rất mong được góp ý từ người am hiểu.
 
+## Đếm lượt chơi
+
+Trang web chính thức dùng Google Analytics (qua Google Tag Manager) để biết có bao nhiêu lượt ghé và người chơi hay dừng ở chặng nào. Google Analytics có đặt cookie. Muốn không bị đếm, bấm **Đừng đếm tôi** ở màn hình đầu.
+
+Bản chạy trên máy hoặc đặt ở địa chỉ khác không gửi gì cả. Phần này nằm trọn trong `stats.js`.
+
 ## Giấy phép
 
 - **Mã nguồn, hình và tiếng của game:** [MIT](LICENSE).

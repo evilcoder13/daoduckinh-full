@@ -171,7 +171,7 @@ function step(dt){
    if(L.st.fill&&++d.fill>=10){d.fill=3;ring(d.x,d.y,'#2f7286',120);hurt('spill');if(G.mode==='play')hint('Đầy quá thì tràn.',2.5)}hud()}
   for(const y of L.checks)if(d.y>y&&G.ck<y){G.ck=y;d.water=Math.min(MAXW,d.water+2);Snd.check();ring(d.x,d.y,'#d9707a',80);hud()}
   L.hints.forEach((h,i)=>{if(d.y>h.y&&i>G.hintI){G.hintI=i;hint(h.t,4.2)}});
-  Moments.tick(G,dt,p=>{Save.data.pages[p.ch]=1;store();G.pagesNow.push(p.ch);ring(d.x,d.y,'#d6a63c',150);Snd.page();page(p)});
+  Moments.tick(G,dt,p=>{if(!Save.data.pages[p.ch])Stat('kinh_page',{chapter:p.ch,level_name:G.L.st.name});Save.data.pages[p.ch]=1;store();G.pagesNow.push(p.ch);ring(d.x,d.y,'#d6a63c',150);Snd.page();page(p)});
   if(G.ckMs!==G.ck){G.ckMs=G.ck;Moments.mark(G)}
   $('prog').firstElementChild.style.top=clamp(d.y/L.len,0,1)*100+'%';
   if(G.mode==='play'&&d.y>=L.len){if(L.st.sea){G.mode='sea';hint('Đến biển rồi. Buông tay.')}else finish()}
@@ -218,6 +218,7 @@ function finish(){
  $('rPages').innerHTML=all.filter(c=>D.pages[c]).map(c=>`<button data-c="${c}">Chương ${c}</button>`).join('');
  $('rLeft').textContent=Object.keys(D.pages).length>=81?'Bạn đã có đủ 81 chương. Giờ thì quên chúng đi cũng được.':left?`Còn ${left} trang kinh ẩn ở chặng này. Gợi ý nằm trong Bộ sưu tập.`:'Bạn đã tìm đủ trang kinh của chặng này.';
  $('bNext').textContent=L.i<STAGES.length-1?'Chặng tiếp theo':'Về lại nguồn';show('result');
+ Stat('level_end',{level_name:s.name,success:true,seals:s.rest?0:S.filter(x=>x[2]).length,seconds:Math.round(G.time)});
 }
 function book(){
  G.mode='menu';
@@ -226,7 +227,7 @@ function book(){
  $('list').querySelectorAll('button').forEach(b=>b.onclick=()=>{Snd.start();intro(+b.dataset.i)});show('book');
 }
 function title(){load(0,'title');$('bPlay').textContent=STAGES.every((s,k)=>passed(k))?'Đi lại từ nguồn':passed(0)?'Đi tiếp':'Bắt đầu';show('title')}
-function begin(){Snd.start();G.mode='play';input.ptr=null;show(null)}
+function begin(){Snd.start();Stat('level_start',{level_name:G.L.st.name});G.mode='play';input.ptr=null;show(null)}
 function pause(){if(G.mode==='play'||G.mode==='sea'||G.mode==='dead'){G.prev=G.mode;G.mode='pause';input.ptr=null;input.keys={};show('pause')}}
 function resume(){G.mode=G.prev;input.ptr=null;show(null)}
 function sndLabel(){for(const b of['bSnd','bSnd2'])$(b).textContent=Save.data.snd?'Tắt tiếng':'Bật tiếng'}
