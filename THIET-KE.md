@@ -39,11 +39,34 @@ Không làm: tài khoản, máy chủ, bảng xếp hạng, quảng cáo, bản 
 | `easy` | Phá đập mà không tựa vào khối đá cứng |
 | `soft` | Áp vào đá trong lúc buông tay |
 | `back` | Lội ngược dòng một quãng |
+| `mudcap` | Đi hết đoạn mà nước không đục quá mức |
+| `linger` | Nán lại trong một đoạn đủ lâu, không mất nước |
+| `both` | Bạn và bóng nhặt sương cùng lúc |
+| `one` | Nhập bạn và bóng làm một ở giữa sông |
+| `thrift` | Đi hết đoạn với rất ít thời gian giữ tay |
+| `notrace` | Không chạm mảng bèo nào |
+| `light` | Trút hết đá |
+| `take` | Tìm được một hạt sương riêng |
+| `vessel` | Buông tay cho đèn hoa tự trôi lại |
+| `recover` | Mất nước rồi vẫn đi tới chỗ sen kế |
 
-Điều kiện hỏng thì lần đi đó không lấy được nữa, trừ khi quay về chỗ sen nở. Trang đã có thì giữ mãi.
+Điều kiện hỏng thì lần đi đó không lấy được nữa, trừ khi hồi sinh ở chỗ sen nở: khi đó mọi điều kiện trở về đúng trạng thái lúc chạm chỗ sen. Trang đã có thì giữ mãi.
 
 ## Đợt 1 (24 chương)
 Màn chính: 8, 15, 11, 44, 78, 16. Trên sông: 22, 64, 66, 14, 47, 4, 5, 9, 12, 46, 43, 63, 76, 37, 40. Bến đò: 1, 17, 80.
+
+## Đợt 2 (24 chương, tổng 48)
+| Màn | Luật mới | Trang ẩn |
+|---|---|---|
+| Gió qua rồi (23) | Gió giật từng cơn | 24, 26, 73 |
+| Hai bờ một bóng (2) | Bóng soi ngược bờ | 39, 42 |
+| Đàn cá nhỏ (60) | Nước đục thì cá bỏ đi | 59, 61 |
+| Đường lớn, lối tắt (53) | Cồn đất chia dòng | 27, 70 |
+| Mỗi ngày một bớt (48) | Gánh đá, buông tay thì rơi bớt | 3, 19, 29 |
+| Biết sáng, giữ tối (28) | Nắng và bóng râm | 6, 52, 58 |
+| Bến trẻ thơ | Bến nghỉ | 10, 20, 55 |
+
+Còn lại 33 chương cho đợt 3.
 
 ## Thêm chương ở đợt sau
 1. Thêm kinh văn vào `chapters.js`.

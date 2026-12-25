@@ -7,12 +7,18 @@ const G={mode:'title',t:0,fx:[],ck:0,act:false,aim:null,cam:{x:0,y:0}};
 window.__game=G;G.STAGES=STAGES;
 const input={ptr:null,keys:{},bot:null};G.input=input;
 
+// ---------- gió ----------
+// Mỗi 7 giây một cơn, đổi chiều luân phiên. Trả về -1..1.
+G.windAt=t=>{const L=G.L;if(!L.st.wind||G.d&&G.d.y<330)return 0;const c=t%7,k=clamp((c-3)/.7,0,1)*clamp((6.6-c)/.7,0,1);return k*(Math.floor(t/7)%2?-1:1)};
 // ---------- dòng chảy ----------
 G.flow=(x,y)=>{
  const L=G.L,R=L.R,w=R.hw(y),c=R.c(y),s=clamp((x-c)/w,-1,1),e=8;
  const dc=(R.c(y+e)-c)/e,dw=(R.hw(y+e)-w)/e;
  const U=L.st.speed*Math.pow(L.st.w/w,.75)*(1.08-.5*s*s);
  let vx=U*(dc+dw*s),vy=U;const bx=vx,by=vy;
+ for(const o of L.isles){if(y<=o.y0||y>=o.y1)continue;
+  const m=R.X(y,o.s),side=x>m?1:-1,a=m+side*isleW(o,y),b=c+side*w,m2=R.X(y+e,o.s),a2=m2+side*isleW(o,y+e),b2=R.c(y+e)+side*R.hw(y+e),u=clamp((x-a)/(b-a),0,1);
+  const k=side===o.fast?1.45:.92;vy=U*k;vx=U*k*((1-u)*(a2-a)/e+u*(b2-b)/e)}
  for(const o of L.rocks){
   const dx=x-o.x,dy=y-o.y,rr=o.r+12,lim=rr*3.2;if(Math.abs(dy)>lim||Math.abs(dx)>lim)continue;
   const d=Math.max(rr,Math.hypot(dx,dy));if(d>lim)continue;
@@ -25,27 +31,31 @@ G.flow=(x,y)=>{
  }
  // vùng lặng giữ nhẹ giọt nước ở lại, và thả ra khi trang kinh đã hiện (hoặc đã lỡ)
  for(let i=0;i<L.calms.length;i++){const o=L.calms[i];if(!G.calmOn(i))continue;const dx=o.x-x,dy=o.y-y,h=Math.hypot(dx,dy);if(h<o.r){const k=clamp((1-h/o.r)*2.6,0,1),q=h>6?26*k/h:0;vx=vx*(1-k)+dx*q;vy=vy*(1-k)+dy*q}}
+ if(L.st.wind)vx+=G.gust*165*(1-Math.pow(Math.abs(s),6));
  return[vx,vy];
 };
 G.calmOn=i=>{const k=G.L.pages.findIndex(p=>p.zone===i),m=G.ms&&G.ms[k];return !!m&&!m.done&&!m.fail};
 G.gateGap=o=>{const R=G.L.R,c=R.X(o.y,o.s+o.amp*Math.sin(G.t*o.sp));return[c-o.gap/2,c+o.gap/2]};
+G.gateSpan=(o,pad)=>{const R=G.L.R;if(!o.from)return[R.X(o.y,-1)-pad,R.X(o.y,1)+pad];const m=R.X(o.y,o.from.s),w=isleW(o.from,o.y);return o.s>o.from.s?[m+w-6,R.X(o.y,1)+pad]:[R.X(o.y,-1)-pad,m-w+6]};
+G.twinX=()=>2*G.L.R.c(G.d.y)-G.d.x;
+G.inShade=(x,y)=>G.L.shades.some(o=>{const a=(x-o.x)/o.rx,b=(y-o.y)/o.ry;return a*a+b*b<1});
 G.damRects=o=>{const R=G.L.R,a=R.X(o.y,-1)-12,w=(R.hw(o.y)*2+24)/o.seg.length;return o.seg.map((s,i)=>({x:a+i*w,y:o.y-22,w,h:44,s}))};
 
 // ---------- chặng ----------
 function load(i,mode){
  G.L=makeLevel(i);G.t=0;G.time=0;G.rest=0;G.lost=0;G.falls=0;G.ck=60;G.fx=[];G.seaT=0;G.hintI=-1;G.deadT=0;
- G.d={x:0,y:0,vx:0,vy:0,r:14,mud:0,trail:[],inv:0,fade:1,spent:false,water:MAXW,fill:0,sand:0,wait:0};
+ G.d={x:0,y:0,vx:0,vy:0,r:14,mud:0,trail:[],inv:0,fade:1,spent:false,water:MAXW,fill:0,sand:0,wait:0,fish:G.L.st.fish?5:0,load:G.L.st.load||0,heat:0,still:0,scare:0,sandB:0};G.gust=0;G.gotA=G.gotB=-9;
  place(60);G.d.mud=G.L.st.murk||0;G.cam.x=G.d.x;G.cam.y=G.d.y;G.mode=mode;
  document.body.classList.toggle('dark',!!G.L.st.pal.dark);
  document.documentElement.style.setProperty('--paper',G.L.st.pal.paper);document.body.style.setProperty('--paper',G.L.st.pal.paper);
  if(!G.L.st.pal.dark)document.body.style.setProperty('--ink',G.L.st.pal.ink);else document.body.style.removeProperty('--ink');
- G.got=0;G.drained=0;G.softT=0;G.maxY=60;G.pagesNow=[];G.ms=null;Moments.reset(G);page(null);hud();hint('');
+ G.got=0;G.drained=0;G.softT=0;G.maxY=60;G.pagesNow=[];Moments.start(G);G.msL=G.L;G.ckMs=G.ck;page(null);hud();hint('');
 }
 function place(y){
- const d=G.d;d.x=G.L.R.c(y);d.y=y;d.vx=0;d.vy=80;d.trail=[];d.water=MAXW;d.mud=0;d.spent=false;d.inv=1;d.fade=1;d.sand=0;d.wait=0;
+ const d=G.d;d.x=G.L.R.c(y);d.y=y;d.vx=0;d.vy=80;d.trail=[];d.water=MAXW;d.mud=0;d.spent=false;d.inv=1;d.fade=1;d.sand=0;d.wait=0;d.heat=0;d.still=0;d.sandB=0;G.L.weeds.forEach(o=>{if(o.y>y)o.hit=false});
  for(const o of G.L.dams)if(o.y>y){o.hard=false;o.seg.forEach(s=>s.hp=s.max)}
  G.maxY=y;for(const k in G.L.tags)for(const o of G.L.tags[k])if(o.y>y&&o.got){o.got=false;G.got--}
- if(G.ms)Moments.reset(G);
+ if(G.ms&&G.msL===G.L)Moments.reset(G);
 }
 G.load=load;
 function ring(x,y,c,n=50){G.fx.push({x,y,c,ring:n,l:.7,m:.7})}
@@ -64,7 +74,7 @@ function rect(q){ // tròn với chữ nhật → pháp tuyến hoặc null
 }
 
 function step(dt){
- G.t+=dt;const L=G.L,d=G.d,R=L.R;
+ G.t+=dt;const L=G.L,d=G.d,R=L.R;G.gust=G.windAt(G.t);
  for(let i=G.fx.length;i--;){const q=G.fx[i];q.l-=dt;if(q.vx){q.x+=q.vx*dt;q.y+=q.vy*dt}if(q.l<=0)G.fx.splice(i,1)}
  if(G.mode==='dead'){d.fade=Math.max(0,d.fade-dt*1.5);G.deadT-=dt;if(G.deadT<=0){place(G.ck);G.mode='play';hud()}return}
  const play=G.mode==='play',title=G.mode==='title';
@@ -80,17 +90,18 @@ function step(dt){
  const f=G.flow(d.x,d.y);
  if(G.act&&!d.spent){
   const sp=Math.hypot(f[0],f[1])||1,cos=(ax*f[0]+ay*f[1])/sp;
-  d.mud+=dt*(.09+.3*(1-cos)/2);
+  let up=.09+.3*(1-cos)/2;if(G.gust&&ax*G.gust<-.2)up+=.35*Math.abs(G.gust);d.mud+=dt*up*(1+.13*d.load);
   if(d.mud>=1){d.mud=1;d.spent=true;hint('Đục quá rồi. Buông tay đi.',2.5)}
  }else d.mud-=dt*(L.st.hidden?.27:.34);
  d.mud=clamp(d.mud,0,1);if(d.spent&&d.mud<.5)d.spent=false;
- const P=d.spent?0:640*(1-.35*d.mud);
+ const P=d.spent?0:640*(1-.35*d.mud)*(1-.08*d.load);
  d.vx+=((f[0]-d.vx)*3+ax*P)*dt;d.vy+=((f[1]-d.vy)*3+ay*P)*dt;
  if(G.mode==='sea'){const k=1-dt*2;d.vx=d.vx*k+(R.c(L.len)-d.x)*dt*1.5;d.vy=d.vy*k+(L.len+90-d.y)*dt*3-f[1]*3*dt}
  d.x+=d.vx*dt;d.y+=d.vy*dt;d.inv=Math.max(0,d.inv-dt);
- const tr=L.st.fill?11+d.fill*1.9:14;d.r+=(tr-d.r)*Math.min(1,dt*6);
+ const tr=L.st.fill?11+d.fill*1.9:14+d.load*1.3;d.r+=(tr-d.r)*Math.min(1,dt*6);
  // bờ: mềm, vô hại
  const lim=R.hw(d.y)-d.r-4,c=R.c(d.y);if(Math.abs(d.x-c)>lim){d.x=c+Math.sign(d.x-c)*lim;d.vx*=.6}
+ for(const o of L.isles)if(d.y>o.y0&&d.y<o.y1){const q=R.X(d.y,o.s),k=isleW(o,d.y)+d.r-2;if(Math.abs(d.x-q)<k){const s=d.x>q?1:-1;d.x=q+s*k;if(d.vx*s<0)d.vx*=.3}}
  if(d.y<30){d.y=30;d.vy=Math.max(0,d.vy)}
  for(const o of L.rocks){const dx=d.x-o.x,dy=d.y-o.y,h=Math.hypot(dx,dy)||1,m=o.r+d.r-2;if(play&&!G.act&&h<m+11)G.softT+=dt;if(h<m){const nx=dx/h,ny=dy/h,v=-(d.vx*nx+d.vy*ny);d.x=o.x+nx*m;d.y=o.y+ny*m;
    if(G.act&&!d.spent&&v>45){bounce(nx,ny,.7);hurt('rock');once('rock','Va đá khi đang gắng sức thì mất nước. Buông tay thì trượt qua.')}else{bounce(nx,ny,0);if(Math.abs(nx)<.25)d.vx+=(nx<0?-1:1)*90*dt}}}
@@ -102,11 +113,19 @@ function step(dt){
  if(play){
   G.time+=dt;if(!G.act)G.rest+=dt;G.maxY=Math.max(G.maxY,d.y);G.drT=Math.max(0,(G.drT||0)-dt);
   for(const o of L.whirls)if(Math.hypot(d.x-o.x,d.y-o.y)<24){hurt('whirl');d.vy=520;d.vx=(d.x<R.c(d.y)?1:-1)*120;d.y=o.y+26}
-  for(const o of L.gates)if(Math.abs(d.y-o.y)<80){const q=G.gateGap(o),a=R.X(o.y,-1)-60,b=R.X(o.y,1)+60;
+  for(const o of L.gates)if(Math.abs(d.y-o.y)<80){const q=G.gateGap(o),[a,b]=G.gateSpan(o,60);if(o.from&&(d.x<a-20||d.x>b+20))continue;
    for(const z of[{x:a,y:o.y-12,w:q[0]-a,h:22},{x:q[1],y:o.y-12,w:b-q[1],h:22}]){const n=rect(z);if(n){bounce(n[0],n[1],.8);if(n[1]<0)d.vy=Math.min(d.vy,-110);hurt('gate')}}}
   for(const o of L.wheels){const dx=d.x-o.x,dy=d.y-o.y,h=Math.hypot(dx,dy)||1;if(Math.abs(h-o.r)<d.r+7){
     let a=(Math.atan2(dy,dx)-o.sp*G.t)%2.0944;if(a<0)a+=2.0944;const off=Math.min(a,2.0944-a);
     if(off>o.gap-d.r/o.r*.75){const s=h<o.r?-1:1,nx=dx/h*s,ny=dy/h*s;const m=o.r+s*(d.r+7);d.x=o.x+dx/h*m;d.y=o.y+dy/h*m;bounce(nx,ny,.8);hurt('wheel')}}}
+  for(const o of L.weeds){const a=(d.x-o.x)/(o.rx+8),b=(d.y-o.y)/(o.ry+8);if(a*a+b*b<1&&!o.hit){o.hit=true;ring(d.x,d.y,'#5f8a4a',70)}}
+  if(L.st.twin){const tx=G.twinX();let on=false;for(const o of L.sands){const a=(tx-o.x)/o.rx,b=(d.y-o.y)/o.ry;if(a*a+b*b<1)on=true}
+   if(on){d.sandB+=dt;if(d.sandB>.3){hurt('sand');splash(tx,d.y,'#22262c',10);once('twin','Bóng vấp cát, bạn cũng mất nước.')}}else d.sandB=0;
+   for(const o of L.whirls)if(Math.hypot(tx-o.x,d.y-o.y)<40)hurt('whirl');
+   for(const o of L.dews)if(!o.got&&Math.hypot(tx-o.x,d.y-o.y)<d.r+15){o.got=true;G.got++;G.gotB=G.t;ring(o.x,o.y,'#22262c',36);Snd.dew(G.got);hud()}}
+  if(L.st.sun){if(G.inShade(d.x,d.y))d.heat=Math.max(0,d.heat-dt*.7);else d.heat+=dt*.2;if(d.heat>=1){d.heat=.35;hurt('sun');once('sun','Nắng làm bốc hơi. Tìm bóng râm.')}}
+  if(L.st.load){if(G.act)d.still=0;else if(d.load>0){d.still+=dt;if(d.still>2.3){d.still=0;d.load--;splash(d.x,d.y,'#6b665c',9);ring(d.x,d.y,'#6b665c',44);Snd.erode();hud()}}}
+  if(L.st.fish&&d.fish>0){if(d.mud>.5){d.scare+=dt;if(d.scare>.75){d.scare=0;d.fish--;Snd.sand();hud();once('fish','Nước đục, cá hoảng bỏ đi. Buông tay cho êm.')}}else d.scare=Math.max(0,d.scare-dt)}
   let lean=false;
   for(const o of L.dams)if(Math.abs(d.y-o.y)<70)for(const q of G.damRects(o)){if(q.s.hp<=0)continue;const n=rect(q);if(!n)continue;bounce(n[0],n[1],0);
     if(n[1]>-.6)continue;d.vx*=1-dt*5;lean=true;if(q.s.max>3)o.hard=true;
@@ -115,11 +134,15 @@ function step(dt){
      if(q.s.hp<=0){splash(q.x+q.w/2,o.y,'#8a8f90',26);ring(q.x+q.w/2,o.y,'#ffffff',90);Snd.crack()}}
     else{d.mud=Math.min(1,d.mud+dt*.25);once('dam','Đang gắng sức thì đá không mòn. Buông tay ra.')}}
   if(lean){d.wait+=dt;if(d.wait>3.2){d.wait=0;hurt('dry')}}else d.wait=Math.max(0,d.wait-dt);
-  for(const o of L.dews)if(!o.got&&Math.hypot(d.x-o.x,d.y-o.y)<d.r+15){o.got=true;G.got++;ring(o.x,o.y,'#d6a63c',36);Snd.dew(G.got);
+  for(const o of L.dews)if(!o.got&&Math.hypot(d.x-o.x,d.y-o.y)<d.r+15){o.got=true;
+   if(o.kind==='fish'){d.fish=Math.min(9,d.fish+1);ring(o.x,o.y,'#2f7286',46);Snd.dew(d.fish);hud();continue}
+   if(o.kind==='gold'){d.load=Math.min(7,d.load+1);d.still=0;ring(o.x,o.y,'#d6a63c',46);Snd.erode();hud();continue}
+   G.got++;G.gotA=G.t;ring(o.x,o.y,'#d6a63c',36);Snd.dew(G.got);
    if(L.st.fill&&++d.fill>=10){d.fill=3;ring(d.x,d.y,'#2f7286',120);hurt('spill');if(G.mode==='play')hint('Đầy quá thì tràn.',2.5)}hud()}
   for(const y of L.checks)if(d.y>y&&G.ck<y){G.ck=y;d.water=Math.min(MAXW,d.water+2);Snd.check();ring(d.x,d.y,'#d9707a',80);hud()}
   L.hints.forEach((h,i)=>{if(d.y>h.y&&i>G.hintI){G.hintI=i;hint(h.t,4.2)}});
   Moments.tick(G,dt,p=>{Save.data.pages[p.ch]=1;store();G.pagesNow.push(p.ch);ring(d.x,d.y,'#d6a63c',150);Snd.page();page(p)});
+  if(G.ckMs!==G.ck){G.ckMs=G.ck;Moments.mark(G)}
   $('prog').firstElementChild.style.top=clamp(d.y/L.len,0,1)*100+'%';
   if(G.mode==='play'&&d.y>=L.len){if(L.st.sea){G.mode='sea';hint('Đến biển rồi. Buông tay.')}else finish()}
  }
@@ -144,7 +167,8 @@ function hud(){
  const L=G.L,d=G.d;if(!L||!d)return;$('hud').classList.toggle('quiet',!!L.st.rest);$('hName').textContent=L.st.name;$('hCh').textContent=L.st.ch;
  $('hWater').innerHTML=Array.from({length:MAXW},(_,i)=>`<u class="${i<d.water?'f':''}"></u>`).join('');
  $('hWater').setAttribute('aria-label',d.water+' trên '+MAXW);
- $('hDewL').textContent=L.st.fill?'Đầy (cần 5–7)':'Sương';$('hDew').textContent=L.st.fill?d.fill+' / 10':(G.got||0)+' / '+L.dews.length;
+ const s=L.st;$('hDewL').textContent=s.fill?'Đầy (cần 5–7)':s.fish?'Đàn cá (cần 5)':s.load?'Gánh đá (cần ≤1)':'Sương';
+ $('hDew').textContent=s.fill?d.fill+' / 10':s.fish?d.fish+' con':s.load?d.load+' hòn':(G.got||0)+' / '+L.dews.length;
 }
 const scr=['title','book','intro','result','pause','coll','read','imp'];
 const passed=i=>!!Save.data.seals[STAGES[i].id],isOpen=i=>i===0||passed(i)||passed(i-1),nextStage=()=>{const i=STAGES.findIndex((s,k)=>!passed(k));return i<0?0:i};
@@ -152,10 +176,10 @@ function show(id){scr.forEach(s=>$(s).hidden=s!==id);$('hud').hidden=!!id;if(id)
 function intro(i){load(i,'intro');const s=G.L.st;$('iHan').textContent=s.han;$('iName').textContent=s.name;$('iCh').textContent=s.rest?s.ch:'Đạo Đức Kinh, '+s.ch.toLowerCase();$('iRule').textContent=s.rule;show('intro')}
 function finish(){
  const L=G.L,s=L.st,d=G.d;G.mode='result';Snd.win();
- const rest=Math.round(G.rest/G.time*100),dew=s.fill?d.fill>=5&&d.fill<=7:G.got>=Math.ceil(L.dews.length*.6);
- const S=[[ '足',s.fill?`Vừa đủ: ${d.fill} phần (5–7)`:`Sương: ${G.got}/${L.dews.length} (cần ${Math.ceil(L.dews.length*.6)})`,dew],
+ const rest=Math.round(G.rest/G.time*100),need=Math.ceil(L.dews.length*(s.need||.6)),dew=s.fill?d.fill>=5&&d.fill<=7:s.fish?d.fish>=5:s.load?d.load<=1:G.got>=need;
+ const S=[[ '足',s.fill?`Vừa đủ: ${d.fill} phần (5–7)`:s.fish?`Đàn cá: ${d.fish} con (cần 5)`:s.load?`Còn gánh: ${d.load} hòn (tối đa 1)`:`Sương: ${G.got}/${L.dews.length} (cần ${need})`,dew],
   ['柔',`Mất nước: ${G.lost} lần (tối đa 2)`,G.lost<=2],['無',`Buông tay: ${rest}% (cần 60%)`,rest>=60]];
- G.res={rest,lost:G.lost,got:G.got,n:L.dews.length,fill:d.fill,time:G.time,falls:G.falls,ok:S.map(x=>x[2])};
+ G.res={rest,lost:G.lost,got:G.got,n:L.dews.length,fill:d.fill,fish:d.fish,load:d.load,time:G.time,falls:G.falls,ok:S.map(x=>x[2])};
  const D=Save.data,old=D.seals[s.id]||[0,0,0];D.seals[s.id]=s.rest?[0,0,0]:S.map((x,k)=>x[2]||old[k]?1:0);if(s.main)D.pages[s.main]=1;store();
  $('rHan').textContent=s.rest?s.han:s.verse;$('rHV').textContent=s.rest?'':s.hv;$('rVi').textContent=s.rest?s.name:s.vi;$('rNote').textContent=s.note;
  $('rSeals').hidden=!!s.rest;
@@ -198,7 +222,7 @@ let last=0,acc=0;
 function loop(n){
  const dt=Math.min(.05,(n-last)/1000||0);last=n;
  if(!G.manual){acc+=dt;while(acc>=1/60){step(1/60);acc-=1/60}}
- const live=G.mode!=='pause';if(!G.noDraw)Paint.draw(G,live?dt:0);Snd.tick(G.mode==='play',G.d.mud,G.act);requestAnimationFrame(loop);
+ const live=G.mode!=='pause';if(!G.noDraw)Paint.draw(G,live?dt:0);Snd.tick(G.mode==='play',G.d.mud,G.act,Math.abs(G.gust));requestAnimationFrame(loop);
 }
 Snd.set(Save.data.snd);sndLabel();title();
 G.ui={show,title,intro,isOpen,sound(){Snd.set(Save.data.snd);sndLabel()}};

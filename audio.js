@@ -31,9 +31,9 @@ const Snd=(()=>{
    const s=ac.createBufferSource();s.buffer=b;s.loop=true;noiseF=ac.createBiquadFilter();noiseF.type='lowpass';noiseF.frequency.value=700;
    noiseG=ac.createGain();noiseG.gain.value=0;s.connect(noiseF).connect(noiseG).connect(master);s.start();
   },
-  tick(play,mud,act){
+  tick(play,mud,act,gust=0){
    if(!ac)return;const t=ac.currentTime;
-   noiseG.gain.setTargetAtTime(play?(act?.2:.1):.05,t,.2);noiseF.frequency.setTargetAtTime(1100-mud*800,t,.2);
+   noiseG.gain.setTargetAtTime(play?(act?.2:.1)+gust*.3:.05,t,.2);noiseF.frequency.setTargetAtTime(1100-mud*800+gust*900,t,.2);
    if(t>next){next=t+1.1+Math.random()*2.4+mud*2;deg+=[-2,-1,-1,1,1,2][Math.random()*6|0];if(deg<2)deg=4;if(deg>11)deg=9;
     pluck(deg,.13);if(Math.random()<.25)pluck(deg-5,.1,.09)}
   },

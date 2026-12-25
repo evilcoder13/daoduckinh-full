@@ -6,7 +6,7 @@ const COND={
  stay(p,m,G,dt){
   const z=G.L.calms[p.zone],d=G.d,inside=Math.hypot(d.x-z.x,d.y-z.y)<z.r;
   if(inside&&!m.in){m.in=1;if(p.say)G.hint(p.say,6)}
-  if(inside&&!G.act&&(!p.clear||d.mud<.12))m.k=(m.k||0)+dt/p.secs;else m.k=Math.max(0,(m.k||0)-dt*.3);
+  if(inside&&!G.act&&(!p.clear||d.mud<.12)&&(!p.fish||d.fish>=p.fish))m.k=(m.k||0)+dt/p.secs;else m.k=Math.max(0,(m.k||0)-dt*.3);
   if(m.k>=1)return true;if(d.y>z.y+z.r+260)return false},
  path(p,m,G){const q=p.pts[m.i||0],d=G.d,R=G.L.R;if(d.y<q[0])return;
   const s=(d.x-R.c(d.y))/R.hw(d.y);if(s<q[1]||s>q[2])return false;m.i=(m.i||0)+1;if(m.i>=p.pts.length)return true},
@@ -23,10 +23,29 @@ const COND={
  easy(p,m,G){const a=p.dams.map(i=>G.L.dams[i]);if(a.some(o=>o.seg.some(s=>s.max>3&&s.hp<s.max)))return false;
   if(a.some(o=>o.hard))return false;if(G.d.y>a[a.length-1].y+40)return true},
  soft(p,m,G){if(G.softT>=p.secs)return true},
+ mudcap(p,m,G){const y=G.d.y;if(y<p.y0)return;if(G.d.mud>p.max)return false;if(y>=p.y1)return true},
+ linger(p,m,G,dt){const y=G.d.y;if(y<p.y0){return}if(y>p.y1)return false;if(m.h===undefined)m.h=G.lost;if(G.lost!==m.h)return false;m.k=(m.k||0)+dt/p.secs;if(m.k>=1)return true},
+ both(p,m,G){if(G.gotA>0&&G.gotB>0&&Math.abs(G.gotA-G.gotB)<.6)return true},
+ one(p,m,G,dt){const d=G.d,y=d.y;if(y<p.y0)return;if(y>p.y1)return false;
+  m.k=Math.abs(d.x-G.L.R.c(y))<11?(m.k||0)+dt/p.secs:Math.max(0,(m.k||0)-dt*.4);if(m.k>=1)return true},
+ thrift(p,m,G,dt){const y=G.d.y;if(y<p.y0)return;if(G.act)m.u=(m.u||0)+dt;if(m.u>p.max)return false;if(y>=p.y1)return true},
+ notrace(p,m,G){if(G.L.weeds.some(o=>o.hit))return false;if(G.d.y>p.y1)return true},
+ light(p,m,G){if(G.d.load===0)return true},
+ take(p,m,G){const o=G.L.tags[p.tag][0];if(o.got)return true;if(G.d.y>o.y+150)return false},
+ // đèn hoa: giữ tay thì nó lảng ra, buông tay thì nó tự trôi lại
+ vessel(p,m,G,dt){const d=G.d,R=G.L.R;if(m.y===undefined){m.y=p.y;m.x=R.X(p.y,p.s)}
+  const dx=d.x-m.x,dy=d.y-m.y,h=Math.hypot(dx,dy)||1;if(h>300&&d.y<m.y)return;
+  if(G.act){m.x-=dx/h*150*dt;m.y+=(G.L.st.speed+60)*dt}else{m.y+=G.L.st.speed*.8*dt+dy/h*30*dt;m.x+=dx/h*Math.min(75,h)*dt}
+  const lim=R.hw(m.y)-26,c=R.c(m.y);m.x=Math.max(c-lim,Math.min(c+lim,m.x));
+  if(h<d.r+20)return G.act?undefined:true;if(d.y>m.y+260||m.y>p.y+950)return false},
+ recover(p,m,G){if(m.n===undefined)m.n=G.lost;if(G.lost>m.n){m.n=G.lost;m.on=1;m.ck=G.ck}if(m.on&&G.ck>m.ck)return true},
  back(p,m,G){if(G.maxY-G.d.y>=p.dist&&G.act&&G.d.inv<=0)return true}
 };
 const Moments={
- reset(G){G.ms=G.L.pages.map(p=>{const o=G.ms&&G.msL===G.L&&G.ms.find(x=>x.ch===p.ch);return o&&o.done?o:{ch:p.ch}});G.msL=G.L},
+ // Vào chặng: trạng thái trắng. Hồi sinh: trở lại đúng trạng thái lúc chạm chỗ sen, trang đã đạt thì giữ.
+ start(G){G.ms=G.L.pages.map(p=>({ch:p.ch}));this.mark(G)},
+ mark(G){G.msCk=JSON.stringify(G.ms)},
+ reset(G){const now=G.ms;G.ms=JSON.parse(G.msCk).map((o,i)=>now[i].done?now[i]:o)},
  tick(G,dt,onPage){G.L.pages.forEach((p,i)=>{const m=G.ms[i];if(m.done||m.fail)return;
   const r=COND[p.type](p,m,G,dt);if(r===true){m.done=1;onPage(p)}else if(r===false)m.fail=1})}
 };

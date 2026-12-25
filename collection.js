@@ -6,7 +6,7 @@ const WHERE={};STAGES.forEach((st,i)=>{const L=makeLevel(i);if(st.main)WHERE[st.
 __game.WHERE=WHERE;
 function render(){
  const P=Save.data.pages,n=Object.keys(P).length,av=Object.keys(WHERE).length;
- $('cCount').textContent=`Đã có ${n} trong 81 chương. Đợt này tìm được ${av} chương.`;
+ $('cCount').textContent=`Đã có ${n} trong 81 chương. Hiện tìm được ${av} chương trên sông.`;
  document.querySelectorAll('#cFilter button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===filter));
  let h='';for(let c=1;c<=81;c++){
   const got=!!P[c],w=WHERE[c];if(filter==='got'&&!got||filter==='miss'&&(got||!w))continue;
