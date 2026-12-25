@@ -93,6 +93,13 @@ Các quyết định thiết kế được ghi trong [THIET-KE.md](THIET-KE.md) 
 
 Phần chữ Hán theo bản Vương Bật. Âm Hán Việt và lời Việt do dự án tự soạn và **đang chờ hiệu đính**, chưa nên dùng để trích dẫn. Rất mong được góp ý từ người am hiểu.
 
+## Giấy phép
+
+- **Mã nguồn, hình và tiếng của game:** [MIT](LICENSE).
+- **Âm Hán Việt và lời Việt của kinh** (trong `chapters.js`, `chapters2.js`, `chapters3.js` và các câu kinh trong `levels.js`): [CC BY 4.0](LICENSE-CC-BY-4.0). Bạn được dùng lại và sửa đổi, miễn là ghi nguồn, dẫn link giấy phép và nói rõ nếu có sửa. Ví dụ: “Lời Việt: evilcoder13, dự án Dòng Đạo (https://github.com/evilcoder13/daoduckinh-full), CC BY 4.0”.
+- **Nguyên văn chữ Hán:** thuộc phạm vi công cộng.
+- **Không thuộc hai giấy phép trên:** ảnh `momo-qr.png` (mã nhận tiền và chân dung của tác giả). Nếu làm bản riêng, xin bỏ ảnh này và thay thông tin liên hệ.
+
 ## Liên hệ
 
 - Email: [daomanhthang1986@gmail.com](mailto:daomanhthang1986@gmail.com)
