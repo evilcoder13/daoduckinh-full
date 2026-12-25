@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dòng Đạo 81 · Trò chơi Đạo Đức Kinh</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="cv" aria-label="Dòng sông thủy mặc"></canvas>
+
+<div id="hud" hidden>
+  <div class="hl"><b id="hName"></b><span id="hCh"></span></div>
+  <div class="hr">
+    <div class="stat"><span>Nước</span><i id="hWater"></i></div>
+    <div class="stat"><span id="hDewL">Sương</span><em id="hDew"></em></div>
+    <button id="bPause" aria-label="Tạm dừng">Dừng</button>
+  </div>
+  <div id="prog"><i></i></div>
+</div>
+<div id="hint" role="status"></div>
+<div id="toast" role="status"><small id="tCh"></small><b id="tQ"></b><span id="tDid"></span></div>
+
+<section id="title" class="scr">
+  <div class="col">
+    <div class="han big" aria-hidden="true">道</div>
+    <h1>Dòng Đạo</h1>
+    <p class="lead">Bạn là một giọt nước, từ suối nguồn về biển, nhặt lại từng trang Đạo Đức Kinh.</p>
+    <button id="bPlay" class="main">Bắt đầu</button>
+    <button id="bBook">Chọn chặng</button>
+    <button id="bColl">Bộ sưu tập</button>
+    <button id="bSnd"></button>
+    <p class="how">Giữ chuột hoặc chạm để hướng giọt nước (phím mũi tên hay WASD cũng được). Buông ra để nước đưa đi.</p>
+  </div>
+</section>
+
+<section id="book" class="scr" hidden>
+  <div class="wide">
+    <header><h2>Các chặng</h2><button id="bBack">Quay lại</button></header>
+    <div id="list"></div>
+  </div>
+</section>
+
+<section id="intro" class="scr" hidden>
+  <div class="col">
+    <div class="han" id="iHan"></div>
+    <h2 id="iName"></h2>
+    <p class="sub" id="iCh"></p>
+    <p id="iRule"></p>
+    <button id="bGo" class="main">Xuôi dòng</button>
+  </div>
+</section>
+
+<section id="result" class="scr" hidden>
+  <div class="col">
+    <p class="han line" id="rHan"></p>
+    <p class="hv" id="rHV"></p>
+    <p class="vi" id="rVi"></p>
+    <p class="note" id="rNote"></p>
+    <ul id="rSeals"></ul>
+    <div id="rPages"></div>
+    <p id="rLeft"></p>
+    <button id="bNext" class="main"></button>
+    <button id="bAgain">Đi lại chặng này</button>
+    <button id="bBook2">Chọn chặng</button>
+    <button id="bColl2">Bộ sưu tập</button>
+  </div>
+</section>
+
+<section id="pause" class="scr" hidden>
+  <div class="col">
+    <h2>Tạm nghỉ</h2>
+    <button id="bRes" class="main">Đi tiếp</button>
+    <button id="bRe">Đi lại từ đầu chặng</button>
+    <button id="bSnd2"></button>
+    <button id="bQuit">Về màn đầu</button>
+  </div>
+</section>
+
+<section id="coll" class="scr" hidden>
+  <div class="wide">
+    <header><h2>Bộ sưu tập</h2><button id="cBack">Quay lại</button></header>
+    <p id="cCount"></p>
+    <div class="bar">
+      <div id="cFilter" role="group" aria-label="Lọc trang kinh"><button data-f="all">Tất cả</button><button data-f="got">Đã có</button><button data-f="miss">Chưa có</button></div>
+      <div><button id="cExp">Xuất file save</button><button id="cImp">Nhập file save</button><button id="cUndo" hidden>Dùng bản dự phòng</button></div>
+      <input id="cFile" type="file" accept=".json,application/json" hidden>
+    </div>
+    <p id="cMsg" role="status"></p>
+    <p id="cWarn" hidden>Trình duyệt này không cho lưu tiến độ. Hãy xuất file save trước khi đóng trang.</p>
+    <div id="cGrid"></div>
+    <p id="cEmpty" hidden></p>
+  </div>
+</section>
+
+<section id="read" class="scr" hidden>
+  <div class="page">
+    <header><div><h2 id="pTitle"></h2><p class="sub" id="pSub"></p></div><button id="pBack">Quay lại</button></header>
+    <div id="pBody"></div>
+    <button id="pGo">Đến chặng này</button>
+  </div>
+</section>
+
+<section id="imp" class="scr" hidden>
+  <div class="col">
+    <h2>Thay tiến độ hiện tại?</h2>
+    <p>File save: <b id="iNew"></b></p>
+    <p>Hiện tại: <b id="iNow"></b></p>
+    <p>Tiến độ hiện tại sẽ được giữ làm bản dự phòng trên trình duyệt này.</p>
+    <button id="iYes" class="main">Thay bằng file save</button>
+    <button id="iNo">Hủy</button>
+  </div>
+</section>
+
+<script src="levels.js"></script>
+<script src="chapters.js"></script>
+<script src="moments.js"></script>
+<script src="save.js"></script>
+<script src="audio.js"></script>
+<script src="paint.js"></script>
+<script src="main.js"></script>
+<script src="collection.js"></script>
+</body>
+</html>
