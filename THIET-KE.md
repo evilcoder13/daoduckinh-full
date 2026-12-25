@@ -48,6 +48,18 @@ Không làm: tài khoản, máy chủ, bảng xếp hạng, quảng cáo, bản 
 | `light` | Trút hết đá |
 | `take` | Tìm được một hạt sương riêng |
 | `vessel` | Buông tay cho đèn hoa tự trôi lại |
+| `nohit` | Đi hết đoạn mà không mất nước |
+| `wide` | Qua cổng lúc cổng mở gần hết cỡ |
+| `tempcap` | Đi hết đoạn mà nhiệt không lệch quá mức |
+| `all` | Nhặt đủ mọi vật trong một nhóm |
+| `noflip` | Đi hết đoạn mà không vào vùng nước đảo ngược |
+| `near` | Buông tay khi cá dữ ở sát bên |
+| `sides` | Nhặt đủ sương sát cả hai bờ |
+| `fed` | Tưới một khóm hoa cụ thể |
+| `empty` | Tưới đủ số khóm và về đích tay không |
+| `noghost` | Không va vào bóng của mình |
+| `learn` | Va một lần rồi đi gần trọn vòng không va nữa |
+| `behind` | Về cuối vòng sau bóng của mình |
 | `recover` | Mất nước rồi vẫn đi tới chỗ sen kế |
 
 Điều kiện hỏng thì lần đi đó không lấy được nữa, trừ khi hồi sinh ở chỗ sen nở: khi đó mọi điều kiện trở về đúng trạng thái lúc chạm chỗ sen. Trang đã có thì giữ mãi.
@@ -66,9 +78,21 @@ Màn chính: 8, 15, 11, 44, 78, 16. Trên sông: 22, 64, 66, 14, 47, 4, 5, 9, 12
 | Biết sáng, giữ tối (28) | Nắng và bóng râm | 6, 52, 58 |
 | Bến trẻ thơ | Bến nghỉ | 10, 20, 55 |
 
-Còn lại 33 chương cho đợt 3.
+## Đợt 3 (33 chương, đủ 81)
+| Màn | Luật mới | Trang ẩn |
+|---|---|---|
+| Khép và mở (36) | Cổng mở ra khép lại theo nhịp | 38, 57 |
+| Lạnh và nóng (45) | Lạnh thì phải động, nóng thì phải tĩnh | 13 |
+| Lùi một thước (69) | Thuyền chiến tuần ngang sông | 67, 68 |
+| Tiến như lùi (41) | Vùng nước đảo ngược hướng lái | 18, 21, 65 |
+| Không chỗ vồ (50) | Cá dữ nghe tiếng vùng vẫy | 56, 62 |
+| Sương ngọt (32) | Sương và sét rơi từ trời | 34, 72, 79 |
+| Bù chỗ thiếu (77) | Lấy nước chỗ dư, tưới hoa héo | 49, 51, 81 |
+| Đi xa rồi về (25) | Ba vòng sông, bóng của chính mình | 7, 33, 71 |
+| Bến sau trận mạc | Bến nghỉ | 30, 31, 75 |
+| Bến làng nghề | Bến nghỉ | 35, 54, 74 |
 
-## Thêm chương ở đợt sau
+## Thêm hoặc sửa trang kinh
 1. Thêm kinh văn vào `chapters.js`.
 2. Trong `build` của màn, gọi `L.page(chương, loại, {tham số, did, clue})`.
 3. Kiểm tra trang đó lấy được, và chơi bừa không tự có đủ mọi trang.

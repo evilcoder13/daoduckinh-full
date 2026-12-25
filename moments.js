@@ -39,6 +39,19 @@ const COND={
   const lim=R.hw(m.y)-26,c=R.c(m.y);m.x=Math.max(c-lim,Math.min(c+lim,m.x));
   if(h<d.r+20)return G.act?undefined:true;if(d.y>m.y+260||m.y>p.y+950)return false},
  recover(p,m,G){if(m.n===undefined)m.n=G.lost;if(G.lost>m.n){m.n=G.lost;m.on=1;m.ck=G.ck}if(m.on&&G.ck>m.ck)return true},
+ nohit(p,m,G){const y=G.d.y;if(y<p.y0){m.h=G.lost;return}if(m.h===undefined)m.h=G.lost;if(G.lost!==m.h)return false;if(y>=p.y1)return true},
+ wide(p,m,G){const o=G.L.gates[p.gates[m.i||0]],d=G.d;if(d.y<o.y){m.h=G.lost;return}
+  const q=G.gateGap(o);if(G.lost!==m.h||(q[1]-q[0])/o.gap<p.min)return false;m.i=(m.i||0)+1;if(m.i>=p.gates.length)return true},
+ tempcap(p,m,G){const y=G.d.y;if(y<p.y0)return;if(Math.abs(G.d.temp)>p.max)return false;if(y>=p.y1)return true},
+ all(p,m,G){const a=G.L.tags[p.tag];if(a.every(o=>o.got))return true;if(a.some(o=>!o.got&&G.d.y>o.y+160))return false},
+ noflip(p,m,G){const d=G.d;if(d.y<p.y0)return;if(G.flipAt(d.x,d.y))return false;if(d.y>=p.y1)return true},
+ near(p,m,G,dt){const d=G.d,c=!G.act&&G.L.pikes.some(o=>Math.hypot(o.x-d.x,o.y-d.y)<85);m.k=c?(m.k||0)+dt/p.secs:Math.max(0,(m.k||0)-dt*.3);if(m.k>=1)return true},
+ sides(p,m,G){if(G.gotL>=p.n&&G.gotR>=p.n)return true},
+ fed(p,m,G){if(G.L.beds.some(o=>o.tag===p.tag&&o.wet))return true},
+ empty(p,m,G){if(G.d.y>=p.y1)return G.d.carry===0&&G.fed>=p.min},
+ noghost(p,m,G){if(G.self>0)return false;if(G.d.y>=p.y1)return true},
+ learn(p,m,G){if(G.self!==(m.n||0)){m.n=G.self;m.y=G.d.y}if(m.n&&G.d.y-m.y>=p.len)return true},
+ behind(p,m,G){if(G.d.y>=p.y1&&G.d.y<p.y1+60)return G.rec[0].length>0&&G.fr>=G.rec[0].length;if(G.d.y>=p.y1+60)return false},
  back(p,m,G){if(G.maxY-G.d.y>=p.dist&&G.act&&G.d.inv<=0)return true}
 };
 const Moments={

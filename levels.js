@@ -167,6 +167,26 @@ const STAGES=[
   L.row(6060,-.85,.85,7,.5);L.sand(6330,-.5,90,45);
   L.hint(5900,'Về đích với 5 đến 7 phần.');
  }},
+{id:'c36',main:36,han:'張',name:'Khép và mở',ch:'Chương 36',
+ rule:'Những cánh cổng này biết thở: mở ra, khép lại, rồi lại mở. Cổng khép hẹp nhất là lúc sắp mở. Hãy đợi đúng nhịp.',
+ verse:'將欲歙之，必固張之。',hv:'Tương dục hấp chi, tất cố trương chi.',vi:'Sắp muốn thu lại, tất phải mở ra đã.',
+ note:'Cổng nào cũng tự mở. Người vội chỉ thấy lúc nó khép.',
+ pal:{paper:'#eee0d6',water:'#a9c0c4',deep:'#6e8f98',ink:'#2d2a31',far:'#a08f93'},
+ speed:125,w:245,A:110,p:1.4,len:6000,need:.5,
+ build(L){
+  L.hint(100,'Cổng biết thở. Nhìn nhịp của nó.');
+  L.page(57,'rest',{y0:3000,y1:3900,did:'Bạn không bày việc, và hai cánh cổng tự mở.',clue:'Sau chỗ sen thứ hai, thử buông tay mà trôi qua cả hai cổng.'});
+  L.page(38,'wide',{gates:[3,4],min:.74,did:'Cả hai lần, bạn đều qua ở chỗ rộng nhất.',clue:'Hai cổng cuối: chỉ qua khi cổng mở gần hết cỡ.'});
+  L.dew(450,-.2,3,0,55);L.breath(850,-.1,230,1.3);L.dew(930,-.1,3,0,50);L.rock(1250,.35,58);L.dew(1240,-.5,3,0,55);
+  L.breath(1650,.3,220,1.5);L.dew(1730,.3,3,0,50);
+  L.check(1950);
+  L.sand(2150,-.2,115,55);L.dew(2150,.6,3,0,55);L.breath(2560,-.35,215,1.5);L.dew(2640,-.35,2,0,50);
+  L.check(2900);
+  L.gate(3300,0,190);L.gate(3700,0,190);L.dew(3500,.5,3,0,50);
+  L.whirl(4100,.3,115);L.dew(4120,-.6,3,0,55);
+  L.check(4400);
+  L.breath(4800,.2,210,1.4);L.dew(4880,.2,2,0,50);L.breath(5300,-.25,210,1.4);L.dew(5380,-.25,3,0,50);
+ }},
 {id:'c60',main:60,han:'鮮',name:'Đàn cá nhỏ',ch:'Chương 60',fish:true,
  rule:'Đàn cá nhỏ bơi theo bạn. Khi nước đục quá nửa, cá hoảng và bỏ đi từng con. Đi ngang cá lạc thì nó nhập đàn. Về đích với ít nhất 5 con.',
  verse:'治大國若烹小鮮。',hv:'Trị đại quốc nhược phanh tiểu tiên.',
@@ -265,6 +285,24 @@ const STAGES=[
   L.rock(4900,-.3,58);L.sand(5080,.45,100,50);L.gold(5100,-.35,3,0,55);
   L.gate(5500,.25,160,.3,.8);L.gold(5620,.1,3,0,55);
  }},
+{id:'c45',main:45,han:'寒',name:'Lạnh và nóng',ch:'Chương 45',temp:true,
+ rule:'Khúc sông lạnh: buông tay lâu thì đóng băng, phải động mới ấm. Khúc sông nóng: gắng sức thì bỏng, phải tĩnh mới mát.',
+ verse:'躁勝寒，靜勝熱。清靜為天下正。',hv:'Táo thắng hàn, tĩnh thắng nhiệt. Thanh tĩnh vi thiên hạ chính.',vi:'Động thì thắng lạnh, tĩnh thì thắng nóng. Trong lặng là chuẩn mực của thiên hạ.',
+ note:'Suốt các chặng trước, buông tay gần như luôn đúng. Đến chỗ lạnh thì không. Đạo không phải một mẹo để dùng mãi.',
+ pal:{paper:'#eceae6',water:'#b5c6c9',deep:'#7b97a0',ink:'#2a2f38',far:'#9aa5ab'},tree:'bare',
+ speed:128,w:245,A:110,p:3.1,len:6000,need:.5,
+ build(L){
+  L.hint(300,'Phía trước là băng. Đừng buông tay lâu quá.');
+  L.page(13,'tempcap',{y0:4050,y1:5150,max:.62,did:'Qua cả nóng lẫn lạnh, bạn vẫn giữ được mức vừa.',clue:'Sau chỗ sen thứ hai, đi hết hai khúc lạnh và nóng mà vòng nhiệt không quá nửa.'});
+  L.zone(600,1500,'cold');L.dew(760,.4,3,0,55);L.dew(1050,-.4,3,0,55);L.dew(1320,.3,2,0,55);
+  L.dew(1640,0,3,0,50);L.hint(1700,'Hơi nóng bốc lên. Giờ thì phải tĩnh.');
+  L.zone(1950,2750,'hot');L.sand(2150,-.05,100,50);L.dew(2350,-.45,3,0,55);L.rock(2600,.1,56);
+  L.check(2900);
+  L.zone(3050,3750,'cold');L.sand(3250,.35,95,50);L.dew(3250,-.4,3,0,55);L.sand(3560,-.35,95,50);L.dew(3560,.4,3,0,55);
+  L.check(3950);
+  L.zone(4100,4550,'hot');L.dew(4300,.15,3,0,55);L.zone(4600,5100,'cold');L.dew(4760,-.4,3,0,55);
+  L.zone(5280,5800,'hot');L.sand(5480,.2,105,50);L.dew(5480,-.6,3,0,50);
+ }},
 {id:'c28',main:28,han:'黑',name:'Biết sáng, giữ tối',ch:'Chương 28',need:.55,sun:true,
  rule:'Nắng gắt. Ở ngoài nắng thì nóng dần, vòng cam đầy là bốc hơi mất nước. Nương vào các bóng râm mà đi.',
  verse:'知其白，守其黑，為天下式。',hv:'Tri kỳ bạch, thủ kỳ hắc, vi thiên hạ thức.',
@@ -286,6 +324,136 @@ const STAGES=[
   L.shade(4060,.45,120,90);L.tiny(4090,.72,'nho');L.dew(4060,-.5,3,0,55);
   L.gate(4430,.1,170);L.shade(4620,-.3,120,85);L.sand(4900,.35,105,50);L.shade(5040,-.6,105,85);
   L.dew(5200,.3,3,0,55);L.shade(5460,.5,115,85);L.whirl(5720,-.35,110);L.shade(5900,.35,130,90);L.dew(5950,-.4,2,0,50);
+ }},
+{id:'c69',main:69,han:'客',name:'Lùi một thước',ch:'Chương 69',
+ rule:'Thuyền chiến tuần ngang sông, chạm vào là mất nước. Đừng lao tới. Lùi ngược dòng một chút cho thuyền qua, rồi hẵng đi.',
+ verse:'不敢進寸，而退尺。',hv:'Bất cảm tiến thốn, nhi thoái xích.',vi:'Chẳng dám tiến một tấc, mà lùi một thước.',
+ note:'Thuyền chiến không đuổi theo bạn. Chúng chỉ đi qua đi lại, và cần một ai đó lao vào.',
+ pal:{paper:'#e8d9c6',water:'#a8b5a4',deep:'#6f8069',ink:'#2b241f',far:'#a18a72'},
+ speed:122,w:260,A:95,p:.9,len:6000,need:.5,
+ build(L){
+  L.hint(150,'Phía trước có thuyền tuần. Lùi lại cũng là một cách đi.');
+  L.page(68,'nohit',{y0:2300,y1:4050,did:'Bạn đi qua ba lớp thuyền mà không đụng ai.',clue:'Giữa hai chỗ sen đầu tiên, qua hết thuyền mà không mất giọt nước nào.'});
+  L.page(67,'all',{tag:'bau',did:'Bạn đã giữ đủ ba của báu.',clue:'Có ba viên ngọc xanh, mỗi quãng sông một viên. Tìm đủ cả ba.'});
+  L.dew(420,.2,3,0,55);L.boat(900,.8,0);L.dew(1000,-.3,3,0,55);L.gem(1130,.8,'bau');L.boat(1420,.95,2);L.rock(1750,0,56);L.dew(1740,.5,3,0,55);
+  L.check(2150);
+  L.boat(2600,.9,1);L.dew(2720,0,3,0,50);L.gem(3010,-.8,'bau');L.boat(3150,1,3.4);L.boat(3650,.85,.5);L.dew(3760,.4,3,0,50);
+  L.check(4100);
+  L.sand(4350,-.3,100,50);L.gem(4400,-.82,'bau');L.dew(4350,.4,3,0,55);L.boat(4750,1,1.5);L.boat(5020,1,4.6);L.dew(5140,0,3,0,50);
+  L.gate(5550,.2,170);L.dew(5630,.2,2,0,50);
+ }},
+{id:'b4',han:'戈',name:'Bến sau trận mạc',ch:'Bến nghỉ',rest:true,
+ rule:'Trận đánh đã qua lâu rồi. Ghé vào những vùng nước lặng, buông tay, và nghe.',
+ note:'Mùa sau, trên bãi chiến trường cũ, có người gieo hạt.',
+ pal:{paper:'#e0d2c4',water:'#a6aaa8',deep:'#72787a',ink:'#2f2a2a',far:'#9b8a80'},tree:'bare',
+ speed:115,w:260,A:110,p:4,len:2900,
+ build(L){
+  L.hint(90,'Chỗ này từng có giặc giã.');
+  L.calm(750,-.55,95,'thorns');L.calm(1550,.5,95,'soldier');L.calm(2350,-.5,95,'farmer');
+  L.page(30,'stay',{zone:0,secs:4,say:'Doanh trại cũ giờ chỉ còn gai. Gai mọc thì chẳng cần ai trồng.',did:'Bạn đã dừng lại nơi quân từng đóng.',clue:'Bên bờ trái có một doanh trại bỏ hoang.'});
+  L.page(31,'stay',{zone:1,secs:4,say:'Người lính già: “Năm ấy chúng tôi thắng. Tôi để tang từ đó đến giờ.”',did:'Bạn đã ngồi bên người lính già.',clue:'Có người lính già ngồi trước thanh gươm, bên bờ phải.'});
+  L.page(75,'stay',{zone:2,secs:4,say:'Người nông dân đếm lúa: “Phần quan, phần quân, phần thuế. Còn nắm này là phần nhà tôi.”',did:'Bạn đã nghe người nông dân đếm lúa.',clue:'Cuối bến, có người đếm lúa bên bờ trái.'});
+ }},
+{id:'c41',main:41,han:'退',name:'Tiến như lùi',ch:'Chương 41',
+ rule:'Trong vùng nước tím, mọi thứ đảo ngược: kéo sang trái thì trôi sang phải, đẩy tới thì lùi lại.',
+ verse:'明道若昧；進道若退；夷道若纇。',hv:'Minh Đạo nhược muội; tiến Đạo nhược thoái; di Đạo nhược lỗi.',vi:'Đường sáng dường như tối, đường tiến dường như lùi, đường phẳng dường như gồ ghề.',
+ note:'Kẻ sĩ bậc thấp nghe Đạo thì cười lớn. Lần đầu lọt vào vùng nước tím, có lẽ bạn cũng đã bực.',
+ pal:{paper:'#e6dfe6',water:'#adb9c6',deep:'#74849a',ink:'#2b2838',far:'#978fa8'},
+ speed:122,w:255,A:100,p:2.2,len:6000,need:.5,
+ build(L){
+  L.hint(300,'Nước tím thì mọi thứ đảo ngược.');
+  L.page(65,'all',{tag:'nguoc',did:'Đi ngược với mọi thói quen, bạn lại đến đúng chỗ.',clue:'Trong vùng nước tím đầu tiên có ba hạt sương. Nhặt đủ cả ba.'});
+  L.page(21,'take',{tag:'mo',did:'Trong chỗ mờ mịt nhất, bạn đã thấy có hình.',clue:'Giữa vùng nước tím lớn nhất, có một hạt sương bé tí thấp thoáng.'});
+  L.page(18,'noflip',{y0:4350,y1:5450,did:'Bạn giữ lấy đường lớn, chẳng cần ai chỉ lối.',clue:'Sau chỗ sen thứ hai, đi hết quãng sông mà không lạc vào vùng nước tím nào.'});
+  L.dew(420,0,3,0,55);L.flip(900,.3,140);L.dew(840,.45,3,0,55,'nguoc');L.sand(1250,-.1,110,50);L.dew(1250,.65,3,0,50);
+  L.flip(1700,-.35,145);L.dew(1660,-.5,3,0,50);L.sand(1960,.35,95,50);
+  L.check(2250);
+  L.rock(2480,0,56);L.flip(2950,0,190);L.tiny(2980,.33,'mo');L.sand(3130,-.42,85,50);L.dew(2850,-.25,3,0,55);L.dew(3260,.3,3,0,55);
+  L.gate(3700,-.2,180);L.dew(3780,-.2,3,0,50);
+  L.check(4150);
+  L.flip(4600,-.45,120);L.dew(4560,-.6,3,0,50);L.flip(4960,.42,120);L.dew(4930,.6,2,0,50);L.flip(5280,-.45,120);L.sand(5620,.1,105,50);L.dew(5620,.7,3,0,45);
+ }},
+{id:'c50',main:50,han:'虎',name:'Không chỗ vồ',ch:'Chương 50',hunt:true,
+ rule:'Cá dữ rình trong nước. Chúng không nhìn thấy bạn, chỉ nghe tiếng vùng vẫy. Gần chúng thì buông tay, chúng sẽ lướt qua.',
+ verse:'兕無所投其角，虎無所措其爪。夫何故？以其無死地。',hv:'Hủy vô sở đầu kỳ giác, hổ vô sở thố kỳ trảo. Phù hà cố? Dĩ kỳ vô tử địa.',vi:'Tê giác không có chỗ húc sừng, hổ không có chỗ vồ móng. Vì sao vậy? Vì người ấy không có chỗ chết.',
+ note:'Cá dữ vẫn ở đó suốt chặng. Chúng chỉ tìm được những ai đang sợ.',
+ pal:{paper:'#dfe3d6',water:'#8fb0a6',deep:'#4d7a72',ink:'#1d2c2a',far:'#7f9a8b'},
+ speed:122,w:255,A:115,p:5.6,len:6000,need:.45,
+ build(L){
+  L.hint(150,'Có cá dữ. Đừng vùng vẫy ở gần nó.');
+  L.page(56,'near',{secs:1.1,did:'Cá dữ lướt sát bên, bạn không để lộ một tiếng động.',clue:'Để cá dữ đi sát bên mình mà vẫn buông tay.'});
+  L.page(62,'stay',{zone:0,secs:2.6,did:'Bạn đã nương vào chỗ lặng, và cá dữ bỏ đi.',clue:'Có một khoảng nước lặng ngay giữa vùng cá dữ. Vào đó mà nương.'});
+  L.dew(420,-.2,3,0,55);L.pike(950,.1);L.dew(900,.6,3,0,55);L.sand(1250,-.3,100,50);L.dew(1500,-.5,3,0,55);L.pike(1650,-.1);
+  L.check(2050);
+  L.rock(2250,.3,56);L.pike(2620,.35);L.calm(2750,-.35,95);L.pike(2960,-.2);L.dew(2620,.5,3,0,55);L.sand(3280,.25,105,50);L.dew(3280,-.5,3,0,50);
+  L.pike(3700,.1);L.dew(3640,.35,3,0,55);
+  L.check(4050);
+  L.gate(4400,.1,175);L.pike(4750,-.35);L.pike(4900,.35);L.dew(4800,0,3,0,55);L.sand(5200,-.4,95,50);L.dew(5200,.35,3,0,55);L.pike(5550,0);L.dew(5550,-.45,2,0,55);
+ }},
+{id:'c32',main:32,han:'露',name:'Sương ngọt',ch:'Chương 32',
+ rule:'Sương rơi từ trời. Vòng trắng khép lại ở đâu thì sương rơi ở đó. Vòng đỏ là sét, hãy tránh xa. Không ai chia phần, nhưng đâu cũng có.',
+ verse:'天地相合，以降甘露，民莫之令而自均。',hv:'Thiên địa tương hợp, dĩ giáng cam lộ, dân mạc chi lệnh nhi tự quân.',vi:'Trời đất hòa nhau mà sương ngọt rơi, dân không ai sai khiến mà tự đều.',
+ note:'Bạn không làm ra hạt sương nào ở chặng này. Bạn chỉ có mặt đúng lúc.',
+ pal:{paper:'#dcdde2',water:'#9db1bf',deep:'#627b8d',ink:'#262c37',far:'#8b95a4'},rainy:true,
+ speed:122,w:255,A:105,p:1.9,len:6000,need:.45,
+ build(L){
+  L.hint(120,'Nhìn những chiếc vòng trên mặt nước.');
+  L.page(34,'sides',{n:3,did:'Sang trái, sang phải, chỗ nào bạn cũng tới được.',clue:'Nhặt ít nhất ba hạt sát bờ trái và ba hạt sát bờ phải.'});
+  L.page(79,'pass',{tag:'khe',at:[2400,0],did:'Phần sương ấy là của bạn, mà bạn không đòi.',clue:'Sau chỗ sen đầu tiên có ba hạt sương nằm sẵn giữa dòng. Thôi, đừng lấy.'});
+  L.page(72,'nohit',{y0:4150,y1:5800,did:'Bạn biết sợ sấm sét, và đi qua cơn dông bình yên.',clue:'Sau chỗ sen thứ hai, đi hết cơn dông mà không mất giọt nước nào.'});
+  const R=[[420,0],[560,-.6],[700,-.7],[840,-.6],[1050,.55],[1190,.7],[1330,.6],[1560,0],[1700,-.3],[1840,-.6],[2750,.6],[2890,.7],[3050,.3],[3200,-.2],[3350,-.6],[3520,-.3],[3680,.1],[4300,.4],[4470,.1],[4650,-.3],[4830,-.55],[5010,-.2],[5190,.2],[5380,.5],[5560,.1],[5740,-.2]];
+  R.forEach(q=>L.rain(q[0],q[1]));
+  [[900,.1],[1450,.35],[1650,.45],[2820,-.1],[3120,.65],[3440,.25],[4330,-.35],[4560,.6],[4750,.2],[4930,.35],[5100,-.7],[5280,-.3],[5470,-.35],[5650,.6]].forEach(q=>L.bolt(q[0],q[1]));
+  L.check(2100);L.dew(2400,0,3,0,55,'khe');L.rock(2600,-.4,54);
+  L.check(3950);
+ }},
+{id:'b3',han:'匠',name:'Bến làng nghề',ch:'Bến nghỉ',rest:true,
+ rule:'Tiếng đục, tiếng cuốc, tiếng sáo. Ghé vào những vùng nước lặng, buông tay, và nghe.',
+ note:'Đi một quãng xa, bạn vẫn còn nghe tiếng đục gỗ.',
+ pal:{paper:'#f0e3c4',water:'#aebfa6',deep:'#74906e',ink:'#33301f',far:'#a8a27a'},
+ speed:115,w:260,A:110,p:3.3,len:2900,
+ build(L){
+  L.hint(90,'Có làng nghề ven sông.');
+  L.calm(750,.5,95,'carpenter');L.calm(1550,-.55,95,'planter');L.calm(2350,.5,95,'inn');
+  L.page(74,'stay',{zone:0,secs:4,say:'Cậu học trò băng tay: “Con đẽo thay thầy có một nhát thôi mà.”',did:'Bạn đã ghé xưởng mộc.',clue:'Có xưởng mộc bên bờ phải.'});
+  L.page(54,'stay',{zone:1,secs:4,say:'Bà cụ trồng cây cùng đứa cháu: “Rễ này là để cho cháu của cháu.”',did:'Bạn đã xem hai bà cháu trồng cây.',clue:'Có hai bà cháu trồng cây bên bờ trái.'});
+  L.page(35,'stay',{zone:2,secs:4,say:'Quán có nhạc, có bánh, khách ghé rất đông. Uống xong chén nước lã, họ mới đi tiếp được.',did:'Bạn đã dừng ở quán ven sông rồi lại đi.',clue:'Cuối bến có quán nhạc bên bờ phải.'});
+ }},
+{id:'c77',main:77,han:'弓',name:'Bù chỗ thiếu',ch:'Chương 77',give:true,
+ rule:'Hoa bên sông đang héo. Lấy nước ở những vũng dư, mỗi lần mang được 3 phần, rồi ghé qua hoa héo mà cho. Tưới được 9 khóm là đủ.',
+ verse:'天之道，損有餘而補不足。',hv:'Thiên chi đạo, tổn hữu dư nhi bổ bất túc.',vi:'Đạo của trời bớt chỗ dư mà bù chỗ thiếu.',
+ note:'Đi hết chặng, trên người bạn chẳng còn gì. Quay nhìn lại, hai bờ đã nở hoa.',
+ pal:{paper:'#efe6d6',water:'#a9cbbf',deep:'#6a9c8e',ink:'#2c332c',far:'#a2a98c'},
+ speed:125,w:255,A:110,p:.4,len:6100,
+ build(L){
+  L.hint(100,'Vũng sáng thì dư nước. Hoa héo thì thiếu.');
+  L.page(49,'fed',{tag:'gai',did:'Hoa gai góc, bạn cũng cho nước như mọi hoa khác.',clue:'Có một khóm đầy gai giữa quãng sông đầu. Nó cũng khát.'});
+  L.page(51,'pass',{tag:'qua',at:[3560,.42],did:'Bạn nuôi hoa nở, rồi không lấy lại gì.',clue:'Sau chỗ sen đầu tiên, có khóm hoa kết ba hạt sương vàng. Cứ để đó cho hoa.'});
+  L.page(81,'empty',{y1:6040,min:8,did:'Bạn đã cho đi hết, tới đích với hai bàn tay không.',clue:'Tưới ít nhất 8 khóm hoa, rồi về đích mà không giữ lại phần nước nào.'});
+  L.pool(420,-.2);L.bed(720,.3);L.bed(980,-.5);L.bed(1250,.1,'gai');
+  L.pool(1560,.5);L.sand(1800,0,100,50);L.bed(2020,-.45);L.bed(2280,.4);
+  L.check(2500);
+  L.pool(2720,-.5);L.bed(3000,-.1);L.bed(3200,.55);L.bed(3450,.4);L.dew(3560,.42,3,0,50,'qua');
+  L.whirl(3850,-.2,110);L.pool(4100,.45);
+  L.check(4350);
+  L.bed(4580,-.3);L.bed(4800,.4);L.bed(5050,-.55);L.pool(5300,.1);L.bed(5520,.5);L.bed(5700,-.2);L.bed(5890,.25);
+ }},
+{id:'c25',main:25,han:'返',name:'Đi xa rồi về',ch:'Chương 25',laps:3,per:2000,
+ rule:'Dòng sông này chảy vòng tròn, bạn sẽ đi qua nó ba lần. Từ vòng hai, cái bóng của chính bạn ở vòng trước vẫn trôi ở đó. Đừng va vào nó.',
+ verse:'大曰逝，逝曰遠，遠曰反。',hv:'Đại viết thệ, thệ viết viễn, viễn viết phản.',vi:'Lớn thì trôi đi, trôi đi thì xa, xa thì trở lại.',
+ note:'Ba vòng sông, cùng những tảng đá ấy. Chướng ngại mới duy nhất là con đường cũ của bạn.',
+ pal:{paper:'#e9e4da',water:'#a7bcc6',deep:'#6b8797',ink:'#242c33',far:'#929ea3'},
+ speed:128,w:265,A:80,p:0,len:6000,need:.6,
+ build(L){
+  L.hint(100,'Nhớ lấy khúc sông này. Bạn sẽ còn gặp lại.');
+  L.hint(2010,'Lại chỗ cũ. Cái bóng mờ kia là bạn của vòng trước.');L.hint(4010,'Vòng cuối. Giờ có hai cái bóng.');
+  L.page(7,'behind',{y1:3985,did:'Bạn để mình của ngày trước đi trước, và không mất gì.',clue:'Ở vòng hai, hãy về tới cuối vòng sau cái bóng của mình.'});
+  L.page(33,'noghost',{y1:5980,did:'Cả ba vòng, bạn không hề vấp phải chính mình.',clue:'Đi hết ba vòng mà không chạm cái bóng nào của mình.'});
+  L.page(71,'learn',{len:1700,did:'Bạn đã vấp vào chính mình một lần, và không lặp lại nữa.',clue:'Lỡ va vào bóng của mình rồi thì đi tiếp gần trọn một vòng mà không va thêm lần nào.'});
+  L.check(2000);L.check(4000);
+  for(let k=0;k<3;k++){const o=k*2000;
+   L.rock(o+620,0,58);L.lap(o+860,-.6,3,55,'a');L.lap(o+860,.6,3,55,'b');L.sand(o+1120,-.05,85,50);L.lap(o+1340,-.15,3,55,'c');
+   L.rock(o+1560,.45,52);L.lap(o+1640,-.65,3,55,'d');L.lap(o+1700,.75,2,55,'e')}
  }},
 {id:'c16',main:16,han:'歸',name:'Về cội',ch:'Chương 16',
  rule:'Chặng cuối gom lại mọi điều đã qua: đá, cát, xoáy, cổng và đập. Rồi sông mở ra biển.',
@@ -312,17 +480,29 @@ const STAGES=[
  }}];
 
 function river(st){
+ if(st.per){const w=2*Math.PI/st.per;return{c:y=>st.A*Math.sin(y*w+st.p)+st.A*.4*Math.sin(y*w*2),hw:y=>st.w+20*Math.sin(y*w*2+1),X(y,s){return this.c(y)+s*this.hw(y)}}}
  const c=y=>st.A*Math.sin(y/560+st.p)+st.A*.5*Math.sin(y/1190+st.p*2);
  const hw=y=>{let w=st.w+22*Math.sin(y/640+st.p);if(st.sea&&y>st.len-1100){const k=Math.min(1.2,(y-st.len+1100)/1100);w+=k*k*900}return w};
  return{c,hw,X:(y,s)=>c(y)+s*hw(y)};
 }
 function makeLevel(i){
  const st=STAGES[i],R=river(st);
- const L={st,i,R,len:st.len,rocks:[],dews:[],sands:[],whirls:[],muds:[],gates:[],wheels:[],dams:[],hints:[],checks:[],calms:[],pages:[],tags:{},isles:[],weeds:[],shades:[]};
+ const L={st,i,R,len:st.len,rocks:[],dews:[],sands:[],whirls:[],muds:[],gates:[],wheels:[],dams:[],hints:[],checks:[],calms:[],pages:[],tags:{},isles:[],weeds:[],shades:[],zones:[],flips:[],pikes:[],boats:[],pools:[],beds:[],sky:[]};
  const special=(y,s,tag,o)=>{const q=Object.assign({x:R.X(y,s),y},o);L.dews.push(q);if(tag)(L.tags[tag]=L.tags[tag]||[]).push(q)};
  st.build({
   rock:(y,s,r)=>L.rocks.push({x:R.X(y,s),y,r}),
   dew:(y,s,n,ds,dy,tag)=>{for(let k=0;k<n;k++){const yy=y+k*dy,o={x:R.X(yy,s+k*ds),y:yy};L.dews.push(o);if(tag)(L.tags[tag]=L.tags[tag]||[]).push(o)}},
+  breath:(y,s,gap,sp)=>L.gates.push({y,s,gap,amp:0,sp:0,br:sp}),
+  zone:(y0,y1,k)=>L.zones.push({y0,y1,k}),
+  flip:(y,s,r)=>L.flips.push({x:R.X(y,s),y,r}),
+  pike:(y,s)=>L.pikes.push({hx:R.X(y,s),hy:y,x:R.X(y,s),y,al:0,a:0}),
+  boat:(y,sp,ph)=>L.boats.push({y,sp,ph}),
+  gem:(y,s,tag)=>special(y,s,tag,{kind:'gem'}),
+  pool:(y,s)=>L.pools.push({x:R.X(y,s),y,r:62}),
+  bed:(y,s,tag)=>L.beds.push({x:R.X(y,s),y,tag,wet:0}),
+  rain:(y,s)=>L.sky.push({x:R.X(y,s),y,k:0,t:2.6}),
+  bolt:(y,s)=>L.sky.push({x:R.X(y,s),y,bad:1,k:0,t:2.6}),
+  lap:(y,s,n,dy,id)=>{for(let k=0;k<n;k++){const yy=y+k*dy;L.dews.push({x:R.X(yy,s),y:yy,link:id+k})}},
   fish:(y,s)=>special(y,s,null,{kind:'fish'}),
   gold:(y,s,n,ds,dy,tag)=>{for(let k=0;k<n;k++)special(y+k*dy,s+k*ds,tag,{kind:'gold'})},
   tiny:(y,s,tag)=>special(y,s,tag,{kind:'tiny'}),
@@ -341,6 +521,7 @@ function makeLevel(i){
   wheel:(y,s,r,sp)=>L.wheels.push({x:R.X(y,s),y,r,sp,gap:.56}),
   dam:(y,a)=>L.dams.push({y,seg:a.map(h=>({hp:h,max:h}))}),
   hint:(y,t)=>L.hints.push({y,t}),check:y=>L.checks.push(y)});
+ L.total=st.laps?L.dews.length/st.laps:L.dews.filter(o=>!o.kind).length+L.sky.filter(o=>!o.bad).length;
  return L;
 }
 
