@@ -8,6 +8,7 @@ Không làm: tài khoản, máy chủ, bảng xếp hạng, quảng cáo, bản 
 ## Giả định
 - Chữ Hán theo bản Vương Bật; bản dịch nghĩa soạn mới, cần người am hiểu duyệt trước khi phát hành.
 - Thiếu trang kinh vẫn đi hết game được.
+- Trang Liên hệ có email, điện thoại và phần mời cà phê (PayPal, MoMo). Lời mời giữ nhẹ nhàng, chỉ nằm ở trang này, không chen vào lúc chơi.
 - Web tĩnh, chơi offline, không thu thập dữ liệu, nhắm 60 fps.
 - Thư mục `game/` (bản gốc) không bị sửa.
 

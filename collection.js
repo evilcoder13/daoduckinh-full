@@ -26,7 +26,7 @@ function read(c,back='coll'){
  }else if(got)P('l3','Bạn đã có trang này, nhưng bản trò chơi hiện tại chưa có lời kinh của chương.');
  else if(w){P('l3',w.main?'Đi hết chặng này để có trang kinh.':w.p.clue);P('note',`Nơi tìm: chặng “${w.st.name}”`)}
  else P('l3','Chương này sẽ có ở đợt sau.');
- $('pGo').hidden=!w||!ui.isOpen(STAGES.indexOf(w.st))||back!=='coll';$('pGo').onclick=()=>ui.intro(STAGES.indexOf(w.st));
+ $('pRev').hidden=!(got&&x);$('pGo').hidden=!w||!ui.isOpen(STAGES.indexOf(w.st))||back!=='coll';$('pGo').onclick=()=>ui.intro(STAGES.indexOf(w.st));
  ui.show('read');$('read').scrollTop=0;
 }
 $('cGrid').onclick=e=>{const b=e.target.closest('button');if(b)read(+b.dataset.c)};
@@ -48,6 +48,10 @@ $('cFile').onchange=async e=>{
 $('iYes').onclick=()=>{if(!pending)return;Save.replace(pending);pending=null;ui.sound();open();say('Đã nhập file save. Tiến độ trước đó được giữ làm bản dự phòng.')};
 $('iNo').onclick=()=>{pending=null;open();say('Đã hủy. Tiến độ không thay đổi.')};
 $('cUndo').onclick=()=>{Save.restore();ui.sound();render();say('Đã đổi lại bản dự phòng. Bấm lần nữa để quay về bản vừa rồi.')};
+let back='title';const contact=b=>{back=b;__game.mode='menu';ui.show('contact');$('contact').scrollTop=0};
+$('bContact').onclick=()=>contact('title');
+document.querySelectorAll('[data-contact]').forEach(b=>b.onclick=()=>contact(b.dataset.contact));
+$('kBack').onclick=()=>back==='title'?ui.title():ui.show(back);
 __game.read=read;
 ui.title();
 })();

@@ -200,7 +200,7 @@ function hud(){
  const s=L.st;$('hDewL').textContent=s.fill?'Đầy (cần 5–7)':s.fish?'Đàn cá (cần 5)':s.load?'Gánh đá (cần ≤1)':s.give?'Hoa đã tưới':'Sương';
  $('hDew').textContent=s.fill?d.fill+' / 10':s.fish?d.fish+' con':s.load?d.load+' hòn':s.give?(G.fed||0)+' / '+L.beds.length:(G.got||0)+' / '+L.total;
 }
-const scr=['title','book','intro','result','pause','coll','read','imp'];
+const scr=['title','book','intro','result','pause','coll','read','imp','contact'];
 const passed=i=>!!Save.data.seals[STAGES[i].id],isOpen=i=>i===0||passed(i)||passed(i-1),nextStage=()=>{const i=STAGES.findIndex((s,k)=>!passed(k));return i<0?0:i};
 function show(id){scr.forEach(s=>$(s).hidden=s!==id);$('hud').hidden=!!id;if(id){hint('');page(null);const b=$(id).querySelector('.main');b&&b.focus({preventScroll:true})}}
 function intro(i){load(i,'intro');const s=G.L.st;$('iHan').textContent=s.han;$('iName').textContent=s.name;$('iCh').textContent=s.rest?s.ch:'Đạo Đức Kinh, '+s.ch.toLowerCase();$('iRule').textContent=s.rule;show('intro')}
